@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PILAR ASSURANCES – Demande de contact</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0d1f35; --blue: #1e4a7a;
+      --gold: #c9a84c; --cream: #f8f5ef; --warm: #ede8df; --muted: #7a8899; --white: #ffffff;
+    }
+    html, body { min-height: 100%; }
+    body {
+      font-family: 'Outfit', sans-serif; background: var(--cream); color: var(--navy);
+      display: flex; flex-direction: column; align-items: center; padding: 2.5rem 1rem 3rem;
+      background-image: radial-gradient(ellipse at 0% 0%, rgba(30,74,122,0.08) 0%, transparent 50%), radial-gradient(ellipse at 100% 100%, rgba(201,168,76,0.1) 0%, transparent 50%);
+    }
+    .wrapper { width: 100%; max-width: 600px; }
+    .header { text-align: center; margin-bottom: 2.5rem; animation: fadeDown 0.6s ease both; }
+    .logo-block { display: inline-flex; align-items: center; gap: 0.7rem; margin-bottom: 1.4rem; }
+    .logo-icon { width: 44px; height: 44px; background: var(--navy); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+    .logo-icon svg { width: 24px; height: 24px; }
+    .logo-name { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; letter-spacing: 0.08em; color: var(--navy); }
+    .logo-name span { color: var(--gold); }
+    h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 6vw, 2.9rem); font-weight: 400; line-height: 1.15; margin-bottom: 0.8rem; }
+    h1 em { font-style: italic; color: var(--gold); }
+    .subtitle { font-size: 0.92rem; font-weight: 300; color: var(--muted); max-width: 420px; margin: 0 auto; line-height: 1.65; }
+    .card { background: var(--white); border-radius: 20px; border: 1px solid rgba(201,168,76,0.2); padding: 2.5rem 2.4rem; box-shadow: 0 2px 4px rgba(0,0,0,0.04), 0 16px 48px rgba(13,31,53,0.09); animation: fadeUp 0.6s 0.1s ease both; }
+    .steps { display: flex; align-items: center; justify-content: center; margin-bottom: 2.2rem; }
+    .step { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+    .step-dot { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--warm); background: var(--white); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600; color: var(--muted); transition: all 0.3s; }
+    .step.active .step-dot { background: var(--navy); border-color: var(--navy); color: white; }
+    .step.done .step-dot { background: var(--gold); border-color: var(--gold); color: white; }
+    .step-label { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+    .step.active .step-label { color: var(--navy); }
+    .step.done .step-label { color: var(--gold); }
+    .step-line { flex: 1; height: 2px; background: var(--warm); margin: 0 6px 18px; min-width: 30px; max-width: 60px; transition: background 0.3s; }
+    .step-line.done { background: var(--gold); }
+    .section-title { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); border-left: 3px solid var(--gold); padding-left: 0.7rem; margin-bottom: 1.3rem; }
+    .type-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-bottom: 1.5rem; }
+    .type-btn { border: 2px solid var(--warm); border-radius: 12px; padding: 1rem; cursor: pointer; background: var(--cream); text-align: center; user-select: none; transition: all 0.2s; }
+    .type-btn:hover { border-color: var(--navy); }
+    .type-btn.selected { border-color: var(--navy); background: var(--navy); }
+    .type-btn.selected .type-label { color: white; }
+    .type-btn.selected .type-sub { color: rgba(255,255,255,0.6); }
+    .type-icon { font-size: 1.6rem; margin-bottom: 0.3rem; }
+    .type-label { font-size: 0.88rem; font-weight: 600; color: var(--navy); display: block; }
+    .type-sub { font-size: 0.72rem; color: var(--muted); display: block; margin-top: 0.1rem; }
+    .contracts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.7rem; margin-bottom: 1.5rem; }
+    .contract-tag { border: 1.5px solid var(--warm); border-radius: 10px; padding: 0.65rem 0.8rem; cursor: pointer; display: flex; align-items: center; gap: 0.55rem; font-size: 0.85rem; color: var(--navy); background: var(--cream); transition: all 0.18s; user-select: none; }
+    .contract-tag:hover { border-color: var(--blue); background: #f0f4f9; }
+    .contract-tag.selected { border-color: var(--gold); background: rgba(201,168,76,0.08); font-weight: 500; }
+    .ct-icon { font-size: 1.1rem; }
+    .ct-check { margin-left: auto; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--warm); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.18s; }
+    .contract-tag.selected .ct-check { background: var(--gold); border-color: var(--gold); }
+    .contract-tag.selected .ct-check::after { content: ''; width: 6px; height: 4px; border-left: 1.5px solid white; border-bottom: 1.5px solid white; transform: rotate(-45deg) translateY(-1px); display: block; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1rem; }
+    label { font-size: 0.73rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+    input, select, textarea { width: 100%; background: var(--cream); border: 1.5px solid var(--warm); border-radius: 10px; padding: 0.72rem 1rem; font-family: 'Outfit', sans-serif; font-size: 0.92rem; color: var(--navy); outline: none; transition: border-color 0.2s, box-shadow 0.2s; appearance: none; -webkit-appearance: none; }
+    input::placeholder, textarea::placeholder { color: #c0bbb0; }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.13); background: white; }
+    textarea { resize: vertical; min-height: 85px; }
+    select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a84c' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; cursor: pointer; }
+    .divider { display: flex; align-items: center; gap: 0.8rem; margin: 1.2rem 0; }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--warm); }
+    .divider span { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: #c0bbb0; white-space: nowrap; }
+    .contact-prefs { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+    .pref-btn { border: 1.5px solid var(--warm); border-radius: 8px; padding: 0.45rem 0.9rem; font-size: 0.8rem; font-weight: 500; color: var(--muted); background: var(--cream); cursor: pointer; transition: all 0.18s; user-select: none; }
+    .pref-btn.selected { border-color: var(--navy); background: var(--navy); color: white; }
+    .nav-btns { display: flex; gap: 0.8rem; margin-top: 1.5rem; }
+    .btn-back { flex: 0 0 auto; background: none; border: 1.5px solid var(--warm); border-radius: 12px; padding: 0.9rem 1.3rem; font-family: 'Outfit', sans-serif; font-size: 0.88rem; color: var(--muted); cursor: pointer; transition: all 0.2s; }
+    .btn-back:hover { border-color: var(--navy); color: var(--navy); }
+    .btn-next, .btn-submit { flex: 1; background: var(--navy); color: white; border: none; border-radius: 12px; padding: 1rem; font-family: 'Outfit', sans-serif; font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: background 0.2s, transform 0.15s; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+    .btn-next:hover, .btn-submit:hover { background: var(--blue); transform: translateY(-1px); }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .consent { display: flex; align-items: flex-start; gap: 0.6rem; margin-top: 1rem; }
+    .consent input[type="checkbox"] { width: 18px; height: 18px; min-width: 18px; margin-top: 3px; accent-color: var(--gold); padding: 0; cursor: pointer; }
+    .consent label { font-size: 0.73rem; text-transform: none; letter-spacing: 0; color: var(--muted); line-height: 1.55; cursor: pointer; }
+    .page { display: none; }
+    .page.active { display: block; animation: fadeIn 0.35s ease; }
+    #successPage { text-align: center; padding: 1.5rem 1rem 1rem; }
+    .success-ring { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, var(--navy), var(--blue)); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.4rem; box-shadow: 0 8px 24px rgba(13,31,53,0.25); }
+    .success-ring svg { width: 32px; height: 32px; color: white; }
+    #successPage h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 400; color: var(--navy); margin-bottom: 0.6rem; }
+    #successPage p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; max-width: 360px; margin: 0 auto; }
+    .recap-box { margin: 1.5rem auto 0; background: var(--cream); border-radius: 12px; padding: 1.1rem 1.4rem; text-align: left; font-size: 0.82rem; color: var(--muted); line-height: 1.8; max-width: 380px; }
+    .recap-box strong { color: var(--navy); }
+    .footer { text-align: center; margin-top: 1.8rem; font-size: 0.73rem; color: #b0a898; animation: fadeUp 0.7s 0.3s ease both; }
+    .footer strong { color: var(--muted); }
+    .footer a { color: var(--gold); text-decoration: none; }
+    @keyframes fadeDown { from { opacity:0; transform:translateY(-16px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeUp   { from { opacity:0; transform:translateY(16px);  } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeIn   { from { opacity:0; transform:translateX(8px);   } to { opacity:1; transform:translateX(0); } }
+    @media (max-width: 480px) {
+      .form-row, .contracts-grid { grid-template-columns: 1fr; }
+      .card { padding: 1.8rem 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="header">
+    <div class="logo-block">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2z" fill="#c9a84c"/><path d="M9 12l2 2 4-4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="logo-name">PILAR <span>ASSURANCES</span></div>
+    </div>
+    <h1>Votre devis<br/><em>personnalisé</em></h1>
+    <p class="subtitle">Répondez à quelques questions, notre équipe vous rappelle sous 24h avec une offre adaptée à vos besoins.</p>
+  </div>
+
+  <div class="card">
+    <div class="steps" id="stepsBar">
+      <div class="step active" id="dot1"><div class="step-dot">1</div><div class="step-label">Profil</div></div>
+      <div class="step-line" id="line1"></div>
+      <div class="step" id="dot2"><div class="step-dot">2</div><div class="step-label">Besoins</div></div>
+      <div class="step-line" id="line2"></div>
+      <div class="step" id="dot3"><div class="step-dot">3</div><div class="step-label">Contact</div></div>
+    </div>
+
+    <!-- PAGE 1 -->
+    <div class="page active" id="page1">
+      <div class="section-title">Vous êtes…</div>
+      <div class="type-selector">
+        <div class="type-btn" id="btnParticulier" onclick="selectType('particulier')">
+          <div class="type-icon">👤</div><span class="type-label">Particulier</span><span class="type-sub">Usage personnel</span>
+        </div>
+        <div class="type-btn" id="btnProfessionnel" onclick="selectType('professionnel')">
+          <div class="type-icon">🏢</div><span class="type-label">Professionnel</span><span class="type-sub">Entreprise / indépendant</span>
+        </div>
+      </div>
+      <div class="section-title" style="margin-top:1.5rem">Quel(s) contrat(s) vous intéresse(nt) ?</div>
+      <div class="contracts-grid">
+        <div class="contract-tag" data-contract="Assurance Auto" onclick="toggleContract(this)"><span class="ct-icon">🚗</span> Assurance Auto<div class="ct-check"></div></div>
+        <div class="contract-tag" data-contract="Habitation" onclick="toggleContract(this)"><span class="ct-icon">🏠</span> Habitation<div class="ct-check"></div></div>
+        <div class="contract-tag" data-contract="Santé / Mutuelle" onclick="toggleContract(this)"><span class="ct-icon">🏥</span> Santé / Mutuelle<div class="ct-check"></div></div>
+        <div class="contract-tag" data-contract="Prévoyance" onclick="toggleContract(this)"><span class="ct-icon">🛡️</span> Prévoyance<div class="ct-check"></div></div>
+        <div class="contract-tag" data-contract="Assurance Emprunteur" onclick="toggleContract(this)"><span class="ct-icon">🏦</span> Emprunteur<div class="ct-check"></div></div>
+        <div class="contract-tag" data-contract="Épargne / Placement" onclick="toggleContract(this)"><span class="ct-icon">📈</span> Épargne<div class="ct-check"></div></div>
+        <div class="contract-tag pro-only" data-contract="RC Professionnelle" onclick="toggleContract(this)" style="display:none"><span class="ct-icon">⚖️</span> RC Professionnelle<div class="ct-check"></div></div>
+        <div class="contract-tag pro-only" data-contract="Décennale" onclick="toggleContract(this)" style="display:none"><span class="ct-icon">🏗️</span> Décennale<div class="ct-check"></div></div>
+      </div>
+      <div class="nav-btns">
+        <button class="btn-next" onclick="goTo(2)">Suivant <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+      </div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page" id="page2">
+      <div class="section-title">Quelques précisions</div>
+      <div class="field" id="fieldSociete" style="display:none">
+        <label>Nom de l'entreprise</label>
+        <input type="text" id="societe" placeholder="SARL Exemple…"/>
+      </div>
+      <div class="field" id="fieldActivite" style="display:none">
+        <label>Secteur d'activité</label>
+        <select id="activite">
+          <option value="" disabled selected>Choisissez…</option>
+          <option>Bâtiment / Construction</option><option>Artisan / Commerce</option>
+          <option>Profession libérale</option><option>Restauration / Hôtellerie</option>
+          <option>Santé / Bien-être</option><option>Transport / Logistique</option>
+          <option>IT / Digital</option><option>Immobilier</option><option>Autre</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Situation personnelle</label>
+        <select id="situation">
+          <option value="" disabled selected>Choisissez…</option>
+          <option>Célibataire</option><option>En couple / Marié(e)</option>
+          <option>Famille avec enfant(s)</option><option>Retraité(e)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Budget mensuel envisagé</label>
+        <select id="budget">
+          <option value="" disabled selected>Choisissez…</option>
+          <option>Moins de 50 €/mois</option><option>50 – 150 €/mois</option>
+          <option>150 – 300 €/mois</option><option>Plus de 300 €/mois</option>
+          <option>Je ne sais pas encore</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Précisions <span style="color:#c0bbb0;font-size:0.68rem;text-transform:none">(optionnel)</span></label>
+        <textarea id="message" placeholder="Ex : je cherche à couvrir mon véhicule professionnel et ma RC Pro…"></textarea>
+      </div>
+      <div class="nav-btns">
+        <button class="btn-back" onclick="goTo(1)">← Retour</button>
+        <button class="btn-next" onclick="goTo(3)">Suivant <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+      </div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="page" id="page3">
+      <div class="section-title">Vos coordonnées</div>
+      <div class="form-row">
+        <div class="field"><label>Prénom *</label><input type="text" id="prenom" placeholder="Marie" required/></div>
+        <div class="field"><label>Nom *</label><input type="text" id="nom" placeholder="Dupont" required/></div>
+      </div>
+      <div class="field"><label>Email *</label><input type="email" id="email" placeholder="marie.dupont@email.fr" required/></div>
+      <div class="field"><label>Téléphone *</label><input type="tel" id="telephone" placeholder="+33 6 00 00 00 00" required/></div>
+      <div class="field"><label>Code postal</label><input type="text" id="codepostal" placeholder="75001" maxlength="5"/></div>
+      <div class="divider"><span>Préférence de contact</span></div>
+      <div style="margin-bottom:1rem">
+        <label style="display:block;margin-bottom:0.6rem">Comment souhaitez-vous être contacté ?</label>
+        <div class="contact-prefs">
+          <div class="pref-btn" onclick="togglePref(this)">📞 Appel</div>
+          <div class="pref-btn" onclick="togglePref(this)">💬 SMS</div>
+          <div class="pref-btn" onclick="togglePref(this)">📧 Email</div>
+          <div class="pref-btn" onclick="togglePref(this)">📅 Rendez-vous</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Meilleur moment pour vous joindre</label>
+        <select id="horaire">
+          <option value="" disabled selected>Choisissez…</option>
+          <option>Matin (9h – 12h)</option><option>Après-midi (12h – 17h)</option>
+          <option>Fin de journée (17h – 19h)</option><option>Peu importe</option>
+        </select>
+      </div>
+      <div class="consent">
+        <input type="checkbox" id="rgpd" required/>
+        <label for="rgpd">J'accepte que PILAR ASSURANCES utilise mes informations pour me recontacter dans le cadre de ma demande de devis. Conformément au RGPD, vous pouvez exercer vos droits à tout moment.</label>
+      </div>
+      <div class="nav-btns">
+        <button class="btn-back" onclick="goTo(2)">← Retour</button>
+        <button class="btn-submit" id="submitBtn" onclick="submitForm()">
+          Envoyer ma demande
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="page" id="page4">
+      <div id="successPage">
+        <div class="success-ring">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2>Demande envoyée !</h2>
+        <p>Merci pour votre confiance. Un conseiller PILAR ASSURANCES vous contacte dans les <strong>24 heures</strong> ouvrées.</p>
+        <div class="recap-box" id="recapBox"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <strong>PILAR ASSURANCES</strong> &nbsp;·&nbsp; <a href="mailto:contact@pilar-assurances.fr">contact@pilar-assurances.fr</a> &nbsp;·&nbsp; Données protégées RGPD
+  </div>
+</div>
+
+<script>
+  var clientType = '';
+  var selectedContracts = [];
+  var selectedPrefs = [];
+
+  function selectType(type) {
+    clientType = type;
+    document.getElementById('btnParticulier').classList.toggle('selected', type === 'particulier');
+    document.getElementById('btnProfessionnel').classList.toggle('selected', type === 'professionnel');
+    document.querySelectorAll('.pro-only').forEach(function(el) {
+      el.style.display = type === 'professionnel' ? 'flex' : 'none';
+    });
+    document.getElementById('fieldSociete').style.display = type === 'professionnel' ? 'flex' : 'none';
+    document.getElementById('fieldActivite').style.display = type === 'professionnel' ? 'flex' : 'none';
+  }
+
+  function toggleContract(el) {
+    el.classList.toggle('selected');
+    var c = el.dataset.contract;
+    if (el.classList.contains('selected')) {
+      if (selectedContracts.indexOf(c) === -1) selectedContracts.push(c);
+    } else {
+      selectedContracts = selectedContracts.filter(function(x) { return x !== c; });
+    }
+  }
+
+  function togglePref(el) {
+    el.classList.toggle('selected');
+    var t = el.textContent.trim();
+    if (el.classList.contains('selected')) {
+      if (selectedPrefs.indexOf(t) === -1) selectedPrefs.push(t);
+    } else {
+      selectedPrefs = selectedPrefs.filter(function(x) { return x !== t; });
+    }
+  }
+
+  function goTo(n) {
+    if (n === 2 && !clientType) { alert('Merci de sélectionner votre profil (Particulier ou Professionnel).'); return; }
+    if (n === 2 && selectedContracts.length === 0) { alert('Merci de sélectionner au moins un type de contrat.'); return; }
+    [1,2,3,4].forEach(function(i) { document.getElementById('page'+i).classList.toggle('active', i === n); });
+    updateSteps(n);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function updateSteps(n) {
+    if (n === 4) { document.getElementById('stepsBar').style.display = 'none'; return; }
+    document.getElementById('stepsBar').style.display = 'flex';
+    [1,2,3].forEach(function(i) {
+      var dot = document.getElementById('dot'+i);
+      dot.classList.remove('active','done');
+      if (i < n) dot.classList.add('done');
+      if (i === n) dot.classList.add('active');
+    });
+    [1,2].forEach(function(i) { document.getElementById('line'+i).classList.toggle('done', i < n); });
+  }
+
+  function submitForm() {
+    var prenom    = document.getElementById('prenom').value.trim();
+    var nom       = document.getElementById('nom').value.trim();
+    var email     = document.getElementById('email').value.trim();
+    var telephone = document.getElementById('telephone').value.trim();
+    var rgpd      = document.getElementById('rgpd').checked;
+
+    if (!prenom || !nom || !email || !telephone) { alert('Merci de renseigner votre prénom, nom, email et téléphone.'); return; }
+    if (!rgpd) { alert("Merci d'accepter la politique de confidentialité pour continuer."); return; }
+
+    var btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Envoi en cours…';
+
+    var form = document.createElement('form');
+    form.method = 'POST';
+    form.action = 'https://formspree.io/f/xzdkjpnj';
+
+    var fields = {
+      '_subject':           'Nouveau prospect PILAR – ' + prenom + ' ' + nom,
+      'Profil':             clientType === 'particulier' ? 'Particulier' : 'Professionnel',
+      'Contrats':           selectedContracts.join(', '),
+      'Prenom':             prenom,
+      'Nom':                nom,
+      'Email':              email,
+      'Telephone':          telephone,
+      'Code postal':        document.getElementById('codepostal').value,
+      'Situation':          document.getElementById('situation').value,
+      'Budget':             document.getElementById('budget').value,
+      'Message':            document.getElementById('message').value,
+      'Societe':            document.getElementById('societe').value,
+      'Secteur':            document.getElementById('activite').value,
+      'Preference contact': selectedPrefs.join(', '),
+      'Horaire':            document.getElementById('horaire').value,
+    };
+
+    Object.keys(fields).forEach(function(key) {
+      var input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = key;
+      input.value = fields[key];
+      form.appendChild(input);
+    });
+
+    // Champ pour rester sur la page après envoi
+    var nextInput = document.createElement('input');
+    nextInput.type = 'hidden';
+    nextInput.name = '_next';
+    nextInput.value = window.location.href + '?success=1';
+    form.appendChild(nextInput);
+
+    document.body.appendChild(form);
+
+    // On intercepte et on envoie via fetch
+    var formData = new FormData(form);
+    document.body.removeChild(form);
+
+    fetch('https://formspree.io/f/xzdkjpnj', {
+      method: 'POST',
+      body: formData,
+      headers: { 'Accept': 'application/json' }
+    })
+    .then(function(res) {
+      if (res.ok) {
+        document.getElementById('recapBox').innerHTML =
+          '<strong>Profil :</strong> ' + fields['Profil'] + '<br>' +
+          '<strong>Contrats :</strong> ' + fields['Contrats'] + '<br>' +
+          '<strong>Contact :</strong> ' + prenom + ' ' + nom + ' — ' + telephone +
+          (selectedPrefs.length ? '<br><strong>Préférence :</strong> ' + fields['Preference contact'] : '');
+        goTo(4);
+      } else {
+        throw new Error('Erreur ' + res.status);
+      }
+    })
+    .catch(function(err) {
+      console.error(err);
+      btn.disabled = false;
+      btn.textContent = 'Envoyer ma demande';
+      alert('Une erreur est survenue. Veuillez réessayer.');
+    });
+  }
+</script>
+</body>
+</html>
